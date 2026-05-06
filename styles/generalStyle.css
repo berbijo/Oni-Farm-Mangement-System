@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+*{
+  font-family: Inter, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  scroll-snap-type: proximity;
+  scroll-behavior: smooth;
+}
+
+:root{
+  /* Font-weight */
+  --text-light: 200;
+  --text-medium: 500;
+  --text-bold: 700;
+
+  /* Colors */
+  --body-color: #e5e7eb;
+  --sidebar-color: #fff;
+  --background-accent: #f3f4f6;
+  --text-dark: #6b7280;
+  --text-not-dark: #9599a2;
+  --text-darker: #000000;
+  --text-main: #f9fafb;
+  --text-accent: #0d9488;
+  --hover-accent: #f0fdfa;
+  --bg-transparent: rgba(255, 255, 255, 0.25);
+  --light-title: #0d9488;
+
+  /* Transition */
+  --trans-01: all 0.2s ease;
+  --trans-02: all 0.3s ease;
+  --trans-03: all 0.4s ease;
+
+  /* Border Radius */
+  --radius-one: 5px;
+  --radius-one2: 10px;
+  --radius-two: 25px;
+  --radius-three: 35px;
+}
+
+
+body{
+  height: 100vh;
+  background-color: var(--body-color);
+  position: relative;
+  transition: var(--trans-03);
+  overflow-x: hidden !important;
+}
+
+.dark{
+  --body-color: #464646;
+  --sidebar-color: #c0c0c0;
+  --background-accent: #bcbcbc;
+  --text-dark: #dfdfdf;
+  --text-main: #2a2a2a;
+  --text-accent: #064e3b;
+  --hover-accent: #92a8a3;
+  --light-title: #0d9488;
+  --text-darker: #ffffff;
+}
+
+body::-webkit-scrollbar{
+  width: 0.6rem;
+}
+
+body::-webkit-scrollbar-track{
+  background-color: transparent;
+}
+
+body::-webkit-scrollbar-thumb {
+  border-radius: 50px;
+  background-color: var(--text-accent);
+}
+
+.formOverlay{
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  opacity: 0;
+  transition: var(--trans-01);
+  pointer-events: none;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+.formOverlay.active{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.dcOverlay{
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  opacity: 0;
+  transition: var(--trans-01);
+  pointer-events: none;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+.dcOverlay.active{
+  opacity: 1;
+  pointer-events: auto;
+}

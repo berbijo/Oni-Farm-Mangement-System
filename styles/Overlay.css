@@ -1,0 +1,240 @@
+.blurOverlay.active{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.blurOverlay{
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(50, 50, 50, 0.39);
+  backdrop-filter: blur(18px);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--trans-02);
+}
+
+.toLogin.active{
+  opacity: 1;
+  top: 50%;
+  pointer-events: auto;
+}
+
+.toLogin.logout.active{
+  opacity: 1;
+  top: 50%;
+  pointer-events: auto;
+}
+
+.toLogin{
+  position: fixed;
+  height: 19rem;
+  width: 25rem;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  top: 45%;
+  left: 50%;
+  background-color: var(--text-main);
+  border-radius: var(--radius-one);
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  display: flex;
+  opacity: 0;
+  transition: var(--trans-03);
+  pointer-events: none;
+  align-items: center;
+  flex-direction: column;
+
+  .cardHeader{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-weight: var(--text-bold);
+    font-size: 23px;
+    color: var(--text-darker);
+    padding-block: 1.5rem !important;
+    border-bottom: 2.5px solid rgba(130, 130, 130, 0.53);
+    width: 100%;
+
+    i{
+      color: rgb(252, 167, 50);
+      font-size: 30px;
+    }
+  }
+
+  .cardHeader.logout{
+    i{
+      color: rgb(255,105,97);
+    }
+  }
+
+  .cardContent{
+    padding: 3rem 1rem 4rem 1rem;
+    font-weight: var(--text-medium);
+    color: var(--text-dark);
+    font-size: 16px;
+  }
+  
+  .cardFooter.logout{
+
+    .buttons{
+      display: flex;
+      gap: 2rem;
+    }
+
+    button{
+      color: rgb(255,105,97);
+    }
+
+    button:hover{
+      background-color: rgb(255,105,97);
+    }
+  }
+
+  .cardFooter{
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: var(--trans-03);
+
+    button{
+      border: none;
+      padding: 1rem 3rem;
+      color: rgb(252, 167, 50);
+      font-size: 15px;
+      font-weight: var(--text-bold);
+      background-color: var(--body-color);
+      cursor: pointer;
+      transition: var(--trans-02);
+    }
+
+    button:hover{
+      transform: scale(1.02);
+      background-color: rgb(252, 167, 50);
+      color: #e8e8e8;
+    }
+  }
+}
+
+
+/* Loaders */
+.three-body.active{
+  display: block;
+  margin-top: -2.2rem;
+  margin-bottom: 1rem;
+}
+
+.three-body.logout.active{
+  display: block;
+  margin-top: -2.2rem;
+  --uib-color: rgb(255,105,97);
+  margin-bottom: 1rem;
+}
+
+.three-body {
+  --uib-size: 35px;
+  --uib-speed: 0.8s;
+  --uib-color: rgb(252, 167, 50);
+  position: relative;
+  display: inline-block;
+  height: var(--uib-size);
+  width: var(--uib-size);
+  animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+  display: none;
+ }
+ 
+ .three-body__dot {
+  position: absolute;
+  height: 100%;
+  width: 30%;
+ }
+ 
+ .three-body__dot:after {
+  content: '';
+  position: absolute;
+  height: 0%;
+  width: 100%;
+  padding-bottom: 100%;
+  background-color: var(--uib-color);
+  border-radius: 50%;
+ }
+ 
+ .three-body__dot:nth-child(1) {
+  bottom: 5%;
+  left: 0;
+  transform: rotate(60deg);
+  transform-origin: 50% 85%;
+ }
+ 
+ .three-body__dot:nth-child(1)::after {
+  bottom: 0;
+  left: 0;
+  animation: wobble1 var(--uib-speed) infinite ease-in-out;
+  animation-delay: calc(var(--uib-speed) * -0.3);
+ }
+ 
+ .three-body__dot:nth-child(2) {
+  bottom: 5%;
+  right: 0;
+  transform: rotate(-60deg);
+  transform-origin: 50% 85%;
+ }
+ 
+ .three-body__dot:nth-child(2)::after {
+  bottom: 0;
+  left: 0;
+  animation: wobble1 var(--uib-speed) infinite
+     calc(var(--uib-speed) * -0.15) ease-in-out;
+ }
+ 
+ .three-body__dot:nth-child(3) {
+  bottom: -5%;
+  left: 0;
+  transform: translateX(116.666%);
+ }
+ 
+ .three-body__dot:nth-child(3)::after {
+  top: 0;
+  left: 0;
+  animation: wobble2 var(--uib-speed) infinite ease-in-out;
+ }
+ 
+ @keyframes spin78236 {
+  0% {
+   transform: rotate(0deg);
+  }
+ 
+  100% {
+   transform: rotate(360deg);
+  }
+ }
+ 
+ @keyframes wobble1 {
+  0%,
+   100% {
+   transform: translateY(0%) scale(1);
+   opacity: 1;
+  }
+ 
+  50% {
+   transform: translateY(-66%) scale(0.65);
+   opacity: 0.8;
+  }
+ }
+ 
+ @keyframes wobble2 {
+  0%,
+   100% {
+   transform: translateY(0%) scale(1);
+   opacity: 1;
+  }
+ 
+  50% {
+   transform: translateY(66%) scale(0.65);
+   opacity: 0.8;
+  }
+ }
